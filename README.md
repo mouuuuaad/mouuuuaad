@@ -1,28 +1,58 @@
-# Mouaad Idoufkir (NZ4) — معاذ ادافقير
+# Mouaad Idoufkir (Z4)
 
-**Staff Software Engineer · Generative AI & Systems Researcher**                                                                                                
-GitHub: **mouuuuaad**                                                                                                                                           
-Website: [https://github.com/mouuuuaad](https://github.com/mouuuuaad)                                                                                           
-LinkedIn: [https://www.linkedin.com/in/mouaad-idoufkir](https://www.linkedin.com/in/mouaad-idoufkir)                                                            
+**Software Engineer · Offensive Security Researcher · Generative AI & Systems Researcher**
+
+GitHub: **mouuuuaad**  
+LinkedIn: [mouaad-idoufkir](https://www.linkedin.com/in/mouaad-z4)
 
 ---
 
 ## Profile
 
-I am a Staff Software Engineer working at the intersection of **systems engineering, programming languages, and Generative AI**. My focus is on building software that is not only fast and scalable, but also conceptually clean and architecturally sound.
+I am a Software Engineer and Offensive Security Researcher working at the intersection of **systems engineering, cybersecurity, programming languages, and Generative AI**.
 
-I spend most of my time designing **low-level systems** compilers, runtimes, and high‑performance backends where correctness, predictability, and long term maintainability matter more than short‑term convenience. I care deeply about understanding *how things work under the hood* and making design decisions explicit rather than implicit.
+My work focuses on understanding systems from the inside out: how they are designed, how they execute, where their assumptions break, and how they can be analyzed, exploited, and strengthened.
 
-My core technical background includes **Rust, Go, Python, and Node.js**, with hands‑on experience across compiler construction, distributed systems, and production AI infrastructure.
+I actively participate in **Capture The Flag (CTF) competitions**, exploring offensive security through hands-on technical challenges involving vulnerability research, binary exploitation, reverse engineering, assembly analysis, cryptography, network security, and low-level systems.
+
+Beyond security, I design and develop systems from first principles, including programming languages, compilers, runtimes, and AI infrastructure. I am particularly interested in the relationship between mathematical foundations, computational models, machine architecture, and real-world system behavior.
+
+My technical background spans **C, C++, x86/x86_64 Assembly, Rust, Go, Python, and TypeScript**, with a strong interest in low-level programming, operating systems, computer architecture, software security, and high-performance computing.
 
 ---
 
 ## Links & Profiles
 
-* GitHub: [https://github.com/mouuuuaad](https://github.com/mouuuuaad)
-* ARNm Repository: [https://github.com/mouuuuaad/ARNm-Programming-Language](https://github.com/mouuuuaad/ARNm-Programming-Language)
-* Mathematics Library (Go): [https://github.com/mouuuuaad/maths-with-golang](https://github.com/mouuuuaad/maths-with-golang)
-* LinkedIn: [https://www.linkedin.com/in/mouaad-idoufkir](https://www.linkedin.com/in/mouaad-idoufkir)
+- GitHub: https://github.com/mouuuuaad
+- ARNm Programming Language: https://github.com/mouuuuaad/ARNM-Programming-Language
+- Mathematics Library (Go): https://github.com/mouuuuaad/maths-with-golang
+- LinkedIn: https://www.linkedin.com/in/mouaad-idoufkir
+
+---
+
+## Offensive Security & CTF Research
+
+I approach offensive security as a technical discipline grounded in understanding computational systems, identifying weaknesses, and studying how software behaves under adversarial conditions.
+
+CTF competitions provide a practical environment for exploring security concepts, developing exploitation techniques, and solving complex problems across different technical domains.
+
+### Areas of Interest
+
+- Binary Exploitation (Pwn)
+- Reverse Engineering
+- x86/x86_64 Assembly Analysis
+- Cryptography
+- Web Security
+- Network Security & Traffic Analysis
+- Digital Forensics and Investigation
+- Linux Internals and System Security
+- Vulnerability Analysis and Exploit Development
+- Memory Corruption and Binary Analysis
+- Low-level Program Execution
+
+### Research Philosophy
+
+My approach emphasizes understanding the underlying mechanisms rather than relying on prebuilt tools. I prioritize root-cause analysis, reproducibility, technical precision, and developing solutions from first principles.
 
 ---
 
@@ -30,121 +60,129 @@ My core technical background includes **Rust, Go, Python, and Node.js**, with ha
 
 ### ARNm Programming Language
 
-**Repository**: [https://github.com/mouuuuaad/ARNm-Programming-Language](https://github.com/mouuuuaad/ARNm-Programming-Language)
+**Repository:** https://github.com/mouuuuaad/ARNM-Programming-Language
+
 *A high-performance, actor-based programming language for massive concurrency.*
 
-ARNm is a **statically typed, compiled systems language** designed from first principles to support scalable concurrency. It combines the **actor model** (inspired by Erlang) with **low-level performance characteristics** comparable to C and modern systems languages.
+ARNm is a statically typed, compiled systems language designed from first principles to support scalable concurrency. It combines the actor model, inspired by Erlang, with low-level performance characteristics comparable to C and modern systems languages.
 
-**Research Objectives**
+### Research Objectives
 
-* Formalize a lightweight actor model with strict memory isolation
-* Achieve near–zero-cost abstractions through direct x86_64 code generation
-* Design a runtime scheduler capable of supporting millions of concurrent actors
-* Explore compiler runtime co design for safety and performance
+- Formalize a lightweight actor model with strict memory isolation.
+- Achieve near-zero-cost abstractions through direct x86_64 code generation.
+- Design a runtime scheduler capable of supporting millions of concurrent actors.
+- Explore compiler-runtime co-design for safety and performance.
+- Investigate low-level execution, machine code generation, and ABI interactions.
 
-**Key Properties**
+### Key Properties
 
-* Native actor-based concurrency with message passing
-* Static typing with compile time guarantees
-* Optimized SSA-based backend emitting x86_64 assembly
-* User-space scheduler and mailbox driven runtime
-
----
-
-## System-Level Architecture (High-Level)
-
-ARNm is built as a **layered systems architecture**, intentionally designed to make responsibilities clear and behavior predictable. Rather than relying on hidden runtime magic, the language follows a *compiler–runtime co design* approach where each layer has a well-defined role.
-
-### Architectural Layers
-
-**1. Language Semantics Layer**
-Defines the programming model itself. The actor abstraction enforces isolated state, explicit communication, and a clear lifecycle for concurrent entities. Shared mutable memory is disallowed by design.
-
-**2. Static Analysis & Type System Layer**
-Responsible for enforcing correctness before execution. The type system and semantic checks aim to eliminate entire classes of errors early, especially those related to concurrency and invalid state transitions.
-
-**3. Compiler Core (arnmc)**
-Transforms source code into machine code through a traditional but explicit pipeline: parsing, semantic analysis, SSA-based IR construction, optimization, and architecture aware code generation targeting x86_64. The goal is transparency rather than abstraction leakage.
-
-**4. Runtime System (libarnm)**
-Provides execution support without becoming a virtual machine. Actors are lightweight execution contexts scheduled in user space, communicating through mailboxes with minimal synchronization overhead.
-
-**5. Execution & OS Interface**
-A minimal C/assembly entry layer initializes the runtime and interfaces with the operating system. POSIX threads are used strictly as worker resources, not as a programming abstraction.
+- Native actor-based concurrency with message passing.
+- Static typing with compile-time guarantees.
+- Optimized SSA-based backend emitting x86_64 assembly.
+- User-space scheduler and mailbox-driven runtime.
+- Low-level integration with C and Assembly.
 
 ---
 
-### Concurrency & Execution Model
+## System-Level Architecture
 
-ARNm employs a **many-actor / few-thread** model:
+ARNm follows a layered architecture built around explicit responsibilities and predictable execution.
 
-* Millions of actors mapped onto a small number of worker threads
-* Central scheduler performs load balancing and wake-up signaling
-* Actors execute in isolation and communicate strictly via messages
+### 1. Language Semantics Layer
 
-This model achieves scalability comparable to Erlang style systems while preserving low level performance characteristics.
+Defines the programming model, actor isolation, explicit communication, and concurrent entity lifecycles.
 
----
+### 2. Static Analysis & Type System
 
-### Design Principles
+Enforces compile-time correctness and aims to eliminate entire classes of errors before execution.
 
-* **Isolation by construction**: Actors cannot share memory
-* **Predictability over magic**: No hidden runtime behavior
-* **Static guarantees before execution**
-* **Runtime minimalism**: Everything not required is removed
+### 3. Compiler Core (arnmc)
 
-ARNm intentionally avoids heavyweight abstractions (GC-heavy VMs, reflection, dynamic dispatch) in favor of explicit, analyzable system behavior.
+Implements parsing, semantic analysis, SSA-based intermediate representation, optimization, and architecture-aware x86_64 code generation.
+
+### 4. Runtime System (libarnm)
+
+Provides lightweight actor execution, scheduling, and mailbox-based communication without introducing a heavyweight virtual machine.
+
+### 5. Execution & OS Interface
+
+A minimal C/Assembly entry layer initializes the runtime and interfaces directly with the operating system.
 
 ---
 
 ## Selected Software Contributions
 
-### Pure Golang Mathematical Library
+### Pure Go Mathematical Library
 
-**Repository**: [https://github.com/mouuuuaad/maths-with-golang](https://github.com/mouuuuaad/maths-with-golang)
-*A comprehensive, dependency-free mathematical systems library.*
+**Repository:** https://github.com/mouuuuaad/maths-with-golang
 
-* 15 mathematical modules
-* 124 in-depth chapters
-* Covers calculus, linear algebra, probability, optimization, graph theory, and differential equations
-* All implementations written in **pure Go**, with production grade correctness and test coverage
+*A dependency-free mathematical library.*
 
-The project emphasizes algorithmic clarity, numerical stability, and educational rigor.
+- 15 mathematical modules.
+- 124 in-depth chapters.
+- Calculus, linear algebra, probability, optimization, graph theory, and differential equations.
+- Pure Go implementations emphasizing numerical stability, correctness, and mathematical rigor.
+
+The project reflects my interest in connecting mathematical theory with practical computational implementations.
 
 ---
 
 ## Technical Competencies
 
-**Programming Languages**
-Rust · Go · Python · TypeScript · JavaScript 
+### Programming Languages
 
-**Systems & Backend**
-Compilers · Runtimes · Distributed Systems · Microservices · High-performance APIs
+C · C++ · Assembly (x86/x86_64) · Rust · Go · Python · TypeScript · JavaScript
 
-**AI & Machine Learning**
-Generative AI · Deep Learning · NLP · Computer Vision · Model Deployment
+### Offensive Security
 
-**Infrastructure**
-Docker · Kubernetes · Linux · Git · Cloud-native architectures
+CTF Research · Binary Exploitation (Pwn) · Reverse Engineering · Assembly Analysis · Cryptography · Web Security · Network Analysis · Digital Forensics · Vulnerability Research · Exploit Development
+
+### Low-Level & Systems Engineering
+
+C Programming · x86/x86_64 Assembly · Machine Code · Computer Architecture · Operating Systems · Memory Management · Compiler Design · Runtime Systems · ABI & Calling Conventions · Binary Analysis
+
+### AI & Machine Learning
+
+Generative AI · Deep Learning · NLP · Computer Vision · AI Infrastructure · Model Deployment
+
+### Backend & Distributed Systems
+
+Distributed Systems · Microservices · High-performance APIs · Concurrency · Runtime Architecture
+
+### Infrastructure
+
+Linux · Docker · Kubernetes · Git · Cloud-native Architectures
 
 ---
 
 ## Research & Engineering Interests
 
-* Programming language design
-* Actor models and concurrency theory
-* Compiler optimization and IR design
-* Runtime systems and schedulers
-* Generative AI systems in production
-* Mathematical foundations of computation
+- Offensive security and vulnerability research.
+- Reverse engineering and binary analysis.
+- Assembly language and instruction-set architecture.
+- Binary exploitation and low-level program execution.
+- Memory management and operating system internals.
+- Compiler construction and machine code generation.
+- Programming language design and formal semantics.
+- Actor models and concurrency theory.
+- Runtime systems and scheduler architecture.
+- Generative AI and intelligent systems.
+- Mathematical foundations of computation.
 
 ---
 
 ## Professional Philosophy
 
-I approach software engineering as an applied research discipline: **clarity before cleverness, correctness before scale, and architecture before tooling**. My work aims to bridge theory and production, building systems that are both intellectually rigorous and operationally robust.
+I approach engineering and security as disciplines of understanding.
+
+**Understand before modifying. Analyze before exploiting. Prove before assuming.**
+
+I believe strong engineering comes from understanding systems at their deepest levels: their architecture, mathematical foundations, execution models, machine-level behavior, and security boundaries.
+
+My objective is to bridge theoretical computer science, offensive security, and practical systems engineering to build, analyze, and understand complex computational systems.
 
 ---
 
-**Mouaad Idoufkir**
-Staff Software Engineer · Generative AI & Systems
+**Mouaad Idoufkir (Z4)**
+
+Software Engineer · Offensive Security Researcher · Generative AI & Systems Researcher
