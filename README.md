@@ -183,6 +183,6 @@ My objective is to bridge theoretical computer science, offensive security, and 
 
 ---
 
-**Mouaad Idoufkir (Z4)**
+**Mouaad (Z4)**
 
 Software Engineer · Offensive Security Researcher · Generative AI & Systems Researcher
