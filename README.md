@@ -1,9 +1,9 @@
-# Mouaad Idoufkir (Z4)
+# Mouaad (Z4)
 
 **Software Engineer · Offensive Security Researcher · Generative AI & Systems Researcher**
 
 GitHub: **mouuuuaad**  
-LinkedIn: [mouaad-idoufkir](https://www.linkedin.com/in/mouaad-z4)
+LinkedIn: [mouaadz4](https://www.linkedin.com/in/mouaad-z4)
 
 ---
 
@@ -26,7 +26,7 @@ My technical background spans **C, C++, x86/x86_64 Assembly, Rust, Go, Python, a
 - GitHub: https://github.com/mouuuuaad
 - ARNm Programming Language: https://github.com/mouuuuaad/ARNM-Programming-Language
 - Mathematics Library (Go): https://github.com/mouuuuaad/maths-with-golang
-- LinkedIn: https://www.linkedin.com/in/mouaad-idoufkir
+- LinkedIn: https://www.linkedin.com/in/mouaad-z4
 
 ---
 
